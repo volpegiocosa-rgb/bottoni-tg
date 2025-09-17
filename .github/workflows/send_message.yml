@@ -1,6 +1,6 @@
 name: Invia Messaggio Telegram
 
-# Quando eseguire l'action: push sul repository o schedule giornaliero
+# Esegue l'action su push o secondo schedule
 on:
   push:
     branches:
