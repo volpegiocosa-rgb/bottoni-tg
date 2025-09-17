@@ -1,0 +1,29 @@
+name: Invia Messaggio Telegram
+
+# Quando eseguire l'action: push sul repository o schedule giornaliero
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '0 9 * * *'  # ogni giorno alle 09:00 UTC
+
+jobs:
+  send-message:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install python-telegram-bot --upgrade
+
+      - name: Run script
+        run: python send_buttons.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
