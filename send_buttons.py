@@ -1,3 +1,4 @@
+import asyncio
 import os
 from telegram import Bot, InlineKeyboardButton, InlineKeyboardMarkup
 
@@ -13,8 +14,11 @@ keyboard = [
 
 markup = InlineKeyboardMarkup(keyboard)
 
-# --- INVIO MESSAGGIO ---
-bot = Bot(token=TOKEN)
-message = bot.send_message(chat_id=CHAT_ID, text="🎯 Clicca sui nostri canali:", reply_markup=markup)
+# --- FUNZIONE ASINCRONA ---
+async def main():
+    bot = Bot(token=TOKEN)
+    message = await bot.send_message(chat_id=CHAT_ID, text="🎯 Clicca sui nostri canali:", reply_markup=markup)
+    print(f"Messaggio inviato! ID: {message.message_id}")
 
-print(f"Messaggio inviato! ID: {message.message_id}")
+# --- ESECUZIONE ---
+asyncio.run(main())
